@@ -37,25 +37,25 @@ readonly X_rev=wip
 # --disable check ?
 gear -t "$X_rev" --no-compress --hasher -- \
      hsh --without-stuff "${HSHARGS[@]}" \
-     --build-args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$X_rev")'"
+     --build-args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$X_rev")' --enable normally_checkinstall"
 
 # gear -t "$X_rev" --no-compress --hasher -- \
 #      hsh-rebuild --workdir="$HSHDIR" \
 #      --args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$X_rev")'"
 
-############################################################
-cd ../apt-repo-tools/
-#readonly W_rev=@ALT/sha2
-readonly W_rev=gears/sisyphus
+# ############################################################
+# cd ../apt-repo-tools/
+# #readonly W_rev=@ALT/sha2
+# readonly W_rev=gears/sisyphus
 
-# --disable check ? (anyway it will be tested in girar)
-gear -t "$W_rev" --no-compress --hasher -- \
-     hsh --with-stuff "${HSHARGS[@]}" \
-     --build-args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$W_rev")' --disable check"
-
+# # --disable check ? (anyway it will be tested in girar)
 # gear -t "$W_rev" --no-compress --hasher -- \
-#      hsh-rebuild --workdir="$HSHDIR" \
-#      --args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$W_rev")'"
+#      hsh --with-stuff "${HSHARGS[@]}" \
+#      --build-args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$W_rev")' --disable check"
+
+# # gear -t "$W_rev" --no-compress --hasher -- \
+# #      hsh-rebuild --workdir="$HSHDIR" \
+# #      --args="--define 'disttag %(rpm --eval %%_priority_distbranch)+$(git rev-parse "$W_rev")'"
 
 ############################################################
 hsh --with-stuff --ini "${HSHARGS[@]}"
